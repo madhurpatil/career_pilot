@@ -1,0 +1,156 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="result-container">
+
+    <h2 class="page-title">🚀 AI Career Intelligence Report</h2>
+
+    <!-- ================= ROLE SUMMARY ================= -->
+    <div class="result-card highlight-card">
+        <h3>🔍 Role Alignment Summary</h3>
+        <p class="summary-text">
+            {{ report.summary }}
+        </p>
+    </div>
+
+    <!-- ================= PROBABILITIES ================= -->
+    <div class="result-card">
+        <h3>📊 Match Probability Breakdown</h3>
+        <ul class="prob-list">
+            <li>Technical Fit: <strong>{{ report.probabilities.technical_fit }}%</strong></li>
+            <li>Backend Core Strength: <strong>{{ report.probabilities.backend_strength }}%</strong></li>
+            <li>Cloud Readiness: <strong>{{ report.probabilities.cloud_readiness }}%</strong></li>
+            <li>Production System Design: <strong>{{ report.probabilities.system_design }}%</strong></li>
+            <li class="overall-score">
+                🎯 Overall Interview Shortlisting Probability: 
+                <strong>{{ report.probabilities.overall_probability }}%</strong>
+            </li>
+        </ul>
+
+        <canvas id="radarChart"></canvas>
+    </div>
+
+    <!-- ================= STRENGTH SIGNALS ================= -->
+    <div class="result-card">
+        <h3>🧠 Key Strength Signals Detected</h3>
+        <ul>
+            {% for s in report.skills %}
+            <li>{{ s }}</li>
+            {% endfor %}
+        </ul>
+    </div>
+
+    <!-- ================= RISK AREAS ================= -->
+    <div class="result-card">
+    <h2>⚠️ Risk Areas (Possible Rejection Signals)</h2>
+
+    {% if report.gaps and report.gaps|length > 0 %}
+        <ul>
+        {% for g in report.gaps %}
+            <li>{{ g }}</li>
+        {% endfor %}
+        </ul>
+    {% else %}
+        <p>No critical risks detected. Profile is balanced.</p>
+    {% endif %}
+</div>
+
+
+    <!-- ================= ROADMAP ================= -->
+    <div class="result-card">
+        <h3>🎯 3-Month Smart Skill Upgrade Plan</h3>
+        <ul>
+            {% for r in report.roadmap %}
+            <li>{{ r }}</li>
+            {% endfor %}
+        </ul>
+    </div>
+
+    <!-- ================= COMPANIES ================= -->
+  <div class="result-card">
+    <h2>🏢 Recommended Companies</h2>
+
+    {% if report.companies and report.companies|length > 0 %}
+        <ul>
+        {% for c in report.companies %}
+            <li>{{ c }}</li>
+        {% endfor %}
+        </ul>
+    {% else %}
+        <p>Expand your job description for smarter recommendations.</p>
+    {% endif %}
+</div>
+
+    <!-- ================= SALARY ================= -->
+    <div class="result-card highlight-card">
+        <h3>💰 Salary Prediction (India Context)</h3>
+        <p>
+            Current Profile Range:
+            <strong>{{ report.salary.range_low }} – {{ report.salary.range_high }} LPA</strong>
+        </p>
+        <p class="salary-note">
+            Increase probability significantly after roadmap completion.
+        </p>
+    </div>
+
+    <!-- ================= INTERVIEW QUESTIONS ================= -->
+    <div class="result-card">
+        <h3>🧩 Contextual Interview Questions</h3>
+        <ul>
+            {% for q in report.questions %}
+            <li>{{ q }}</li>
+            {% endfor %}
+        </ul>
+    </div>
+
+    <!-- ================= STRATEGY ================= -->
+    <div class="result-card">
+        <h3>📌 Application Strategy</h3>
+        <ul>
+            {% for s in report.strategy %}
+            <li>{{ s }}</li>
+            {% endfor %}
+        </ul>
+    </div>
+
+</div>
+
+<!-- ================= RADAR CHART ================= -->
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+
+    const technical = {{ report.probabilities.technical_fit | tojson }};
+    const backend = {{ report.probabilities.backend_strength | tojson }};
+    const cloud = {{ report.probabilities.cloud_readiness | tojson }};
+    const system = {{ report.probabilities.system_design | tojson }};
+
+    new Chart(document.getElementById("radarChart"), {
+        type: "radar",
+        data: {
+            labels: ["Technical Fit", "Backend", "Cloud", "System Design"],
+            datasets: [{
+                label: "Profile Strength",
+                data: [technical, backend, cloud, system],
+                backgroundColor: "rgba(37, 99, 235, 0.2)",
+                borderColor: "#2563eb",
+                borderWidth: 2
+            }]
+        },
+        options: {
+            responsive: true,
+            scales: {
+                r: {
+                    beginAtZero: true,
+                    max: 100
+                }
+            }
+        }
+    });
+
+});
+</script>
+
+{% endblock %}
+
+
+

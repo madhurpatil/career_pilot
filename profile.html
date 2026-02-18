@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="container">
+
+    <h2>Your Profile</h2>
+
+    <div class="profile-card">
+
+        <!-- ✅ ADD IMAGE CODE HERE -->
+        {% if current_user.profile_pic %}
+            <img class="profile-img"
+                 src="{{ url_for('static', filename='uploads/' + current_user.profile_pic) }}?v={{ current_user.id }}"
+                 alt="Profile Picture">
+        {% else %}
+            <img class="profile-img"
+                 src="{{ url_for('static', filename='uploads/default.png') }}"
+                 alt="Default Profile">
+        {% endif %}
+
+        <h3>{{ current_user.name }}</h3>
+
+    <p><strong>Name:</strong> {{ current_user.name }}</p>
+    <p><strong>Email:</strong> {{ current_user.email }}</p>
+    <p><strong>Username:</strong> {{ current_user.username }}</p>
+    <p><strong>Branch:</strong> {{ current_user.branch }}</p>
+    <p><strong>Year:</strong> {{ current_user.year }}</p>
+    <p><strong>Total Analyses:</strong> {{ total_analyses }}</p>
+
+    <form method="POST" enctype="multipart/form-data">
+        <input type="file" name="profile_pic" required>
+        <button type="submit">Update Profile Picture</button>
+    </form>
+
+</div>
+</div>
+
+{% endblock %}
+

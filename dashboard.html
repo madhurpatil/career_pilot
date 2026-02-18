@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2>Dashboard Overview</h2>
+
+<div class="stats-container">
+    <div class="stat-card">
+        <h3>Total Analyses</h3>
+        <p>{{ total_analyses }}</p>
+    </div>
+
+    <div class="stat-card">
+        <h3>Average Score</h3>
+        <p>{{ avg_score }}%</p>
+    </div>
+</div>
+
+<hr>
+
+<h2>Analyze New Resume</h2>
+
+<form action="/analyze" method="POST" enctype="multipart/form-data" class="upload-form">
+    <input type="file" name="resume" required>
+    <textarea name="job" placeholder="Enter job description..." required></textarea>
+    <button type="submit">Analyze with AI</button>
+</form>
+
+<hr>
+
+<h2>History</h2>
+
+{% if analyses %}
+<table class="history-table">
+    <tr>
+        <th>Resume</th>
+        <th>Score</th>
+        <th>Salary</th>
+        <th>Date</th>
+    </tr>
+    {% for a in analyses %}
+    <tr>
+        <td>{{ a.resume_name }}</td>
+        <td>{{ a.score }}%</td>
+        <td>{{ a.salary }}</td>
+        <td>{{ a.created_at.strftime('%d %b %Y') }}</td>
+    </tr>
+    {% endfor %}
+</table>
+{% else %}
+<p>No analyses yet.</p>
+{% endif %}
+
+{% endblock %}
+
+

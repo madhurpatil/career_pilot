@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="auth-container">
+    <h2>Welcome Back</h2>
+
+    <form method="POST" class="auth-form">
+        <input type="text" name="username" placeholder="Username" required>
+
+        <div class="password-field">
+            <input type="password" name="password" id="loginPassword" placeholder="Password" required>
+            <span onclick="togglePassword('loginPassword')">👁</span>
+        </div>
+
+        <button type="submit">Login</button>
+    </form>
+</div>
+
+<script>
+function togglePassword(id) {
+    const field = document.getElementById(id);
+    field.type = field.type === "password" ? "text" : "password";
+}
+</script>
+
+{% endblock %}
+

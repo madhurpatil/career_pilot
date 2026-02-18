@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="auth-container">
+    <h2>Create Your Account</h2>
+    {% if error %}
+<div class="error-box">
+    {{ error }}
+</div>
+{% endif %}
+
+
+    <form method="POST" class="auth-form">
+
+        <input type="text" name="name" placeholder="Full Name" required>
+
+        <input type="text" name="username" placeholder="Username" required>
+
+        <input type="email" name="email" placeholder="Email Address" required>
+
+        <input type="text" name="branch" placeholder="Engineering Branch" required>
+
+        <input type="text" name="year" placeholder="Year (e.g. 3rd Year)" required>
+
+        <div class="password-field">
+            <input type="password" name="password" id="registerPassword" placeholder="Password" required>
+            <span onclick="togglePassword('registerPassword')">👁</span>
+        </div>
+
+        <button type="submit">Register</button>
+    </form>
+</div>
+
+<script>
+function togglePassword(id) {
+    const field = document.getElementById(id);
+    field.type = field.type === "password" ? "text" : "password";
+}
+</script>
+
+{% endblock %}
+
